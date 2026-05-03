@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Assistant</title>
+    <link rel="stylesheet" href="window.css">
+    <link rel="stylesheet" href="libs/flatpickr.min.css">
+    <link rel="stylesheet" href="libs/flatpickr-dark.css">
+    <link rel="stylesheet" href="libs/mdtimepicker.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <header style="display: flex; justify-content: center; align-items: center;">
+            <h1 style="margin: 0; text-align: center; width: 100%;">Digital Assistant</h1>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="new-task">New Task</button>
+            <button class="tab-btn" data-tab="upcoming">Upcoming</button>
+            <button class="tab-btn" data-tab="history">History</button>
+            <button class="tab-btn" data-tab="settings">Settings</button>
+        </nav>
+
+        <main>
+            <!-- Upcoming Tasks Section -->
+            <section id="upcoming" class="tab-content">
+                <ul id="upcoming-list">
+                    <!-- Upcoming tasks injected here -->
+                </ul>
+            </section>
+
+            <!-- Add New Task Section -->
+            <section id="new-task" class="tab-content active">
+                <form id="task-form">
+                    <input type="hidden" id="edit-task-id" value="">
+
+                    <div class="form-group">
+                        <label for="task-title">Title</label>
+                        <input type="text" id="task-title" placeholder="Enter Task Title..." required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-text">Task / Reminder Description</label>
+                        <textarea id="task-text" rows="3" placeholder="Enter your task details here..."
+                            required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task-date">Choose Date</label>
+                            <input type="text" id="task-date" placeholder="DD/MM/YYYY" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="task-time">Set Time</label>
+                            <input type="text" id="task-time" placeholder="12:12 AM" required readonly />
+                        </div>
+                    </div>
+
+                    <div class="form-row form-actions" id="form-actions">
+                        <button type="button" id="cancel-edit-btn" class="secondary-btn hidden">Revert</button>
+                        <button type="submit" id="save-task-btn" class="primary-btn">Save Reminder</button>
+                    </div>
+                </form>
+                <div id="status-message" class="hidden"></div>
+
+
+            </section>
+
+            <!-- Upcoming Tasks Section -->
+            <section id="upcoming" class="tab-content">
+                <ul id="upcoming-list">
+                    <!-- Upcoming tasks injected here -->
+                </ul>
+            </section>
+
+            <!-- History Section -->
+            <section id="history" class="tab-content">
+                <div class="history-subtabs">
+                    <button class="subtab-btn active" data-filter="dismissed">Dismissed</button>
+                    <button class="subtab-btn" data-filter="missed">Missed</button>
+                    <button class="subtab-btn" data-filter="deleted">Deleted</button>
+                </div>
+                <div class="history-controls">
+                    <button id="clear-history-btn" class="secondary-btn">Clear History</button>
+                </div>
+                <ul id="task-list">
+                    <!-- Completed/Deleted Tasks will be injected here via JS -->
+                </ul>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="tab-content">
+                <div class="settings-group">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="snooze-duration">Snooze Time (Mins)</label>
+                            <input type="number" id="snooze-duration" min="1" max="60" value="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="snooze-count">Snooze Count (Max)</label>
+                            <input type="number" id="snooze-count" min="1" max="10" value="3">
+                        </div>
+                    </div>
+                    <button id="save-settings-btn" class="primary-btn">Save Settings</button>
+                    <div id="settings-status" class="hidden"></div>
+                </div>
+
+                <div class="settings-group">
+                    <div class="form-group">
+                        <label>Security</label>
+                        <small style="margin-bottom: 10px;">Protect your reminders with a 4-digit PIN.</small>
+                        <div class="form-row" id="pin-actions">
+                            <button id="create-pin-btn" class="secondary-btn">Create PIN</button>
+                            <button id="change-pin-btn" class="secondary-btn hidden">Change PIN</button>
+                            <button id="forgot-pin-btn" class="secondary-btn hidden">Forgot PIN</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="settings-group" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+                    <div class="form-group">
+                        <label>Privacy & Data Transparency</label>
+                        <small style="margin-bottom: 10px; display: block; color: #8892b0; line-height: 1.4;">
+                            <strong>What data is stored:</strong> Only your tasks, reminders, and app settings are saved.<br>
+                            <strong>Where it is stored:</strong> All data is stored locally on your device using Chrome Local Storage. No data is sent to external servers or third parties.<br>
+                            <strong>Third-party services:</strong> None.
+                        </small>
+                    </div>
+                    <div class="form-group">
+                        <label>Data Management</label>
+                        <small style="margin-bottom: 10px;">Export your reminders to a file, or import them from another
+                            computer.</small>
+                        <div class="form-row">
+                            <button id="export-btn" class="secondary-btn">Export Data</button>
+                            <button id="import-btn" class="secondary-btn" style="margin-left: 10px;">Import
+                                Data</button>
+                        </div>
+                    </div>
+                    <!-- Hidden file input for importing -->
+                    <input type="file" id="import-file" accept=".json, .txt" class="hidden">
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- PIN Setup Modal -->
+    <div id="pin-setup-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="pin-setup-title">Setup Security PIN</h2>
+            <p id="pin-setup-desc" style="font-size: 0.9rem; margin-bottom: 15px; color: #8892b0;">Create a 4-digit PIN
+                to protect your
+                reminders from unauthorized changes.</p>
+            <div class="form-group" style="text-align: center;">
+                <label style="font-size: 0.85rem; color: #8892b0; margin-bottom: 8px; display: block;">Enter new
+                    PIN</label>
+                <div class="pin-inputs" id="setup-pin-group">
+                    <input type="password" maxlength="1" class="pin-box" data-index="0">
+                    <input type="password" maxlength="1" class="pin-box" data-index="1">
+                    <input type="password" maxlength="1" class="pin-box" data-index="2">
+                    <input type="password" maxlength="1" class="pin-box" data-index="3">
+                </div>
+            </div>
+            <div class="form-group" style="text-align: center;">
+                <label style="font-size: 0.85rem; color: #8892b0; margin-bottom: 8px; display: block;">Confirm new
+                    PIN</label>
+                <div class="pin-inputs" id="setup-pin-confirm-group">
+                    <input type="password" maxlength="1" class="pin-box" data-index="0">
+                    <input type="password" maxlength="1" class="pin-box" data-index="1">
+                    <input type="password" maxlength="1" class="pin-box" data-index="2">
+                    <input type="password" maxlength="1" class="pin-box" data-index="3">
+                </div>
+            </div>
+            
+            <div class="form-group" style="text-align: center; margin-top: 15px;">
+                <label id="recovery-email-label" style="font-size: 0.85rem; color: #8892b0; margin-bottom: 8px; display: block;">Recovery Email</label>
+                <input type="email" id="setup-pin-email" placeholder="Enter email for recovery" style="width: 80%; padding: 8px; border-radius: 4px; border: 1px solid #233554; background: #0b1528; color: #e2e8f0; font-family: inherit; text-align: center; display: block; margin: 0 auto;">
+                <p style="font-size: 0.75rem; color: #64ffda; margin-top: 5px; text-align: center; width: 80%; margin-left: auto; margin-right: auto;">A verification code will be sent to confirm your email.</p>
+            </div>
+
+            <p id="setup-pin-error"
+                style="color: #f87171; font-size: 0.85rem; margin-bottom: 10px; display: none; text-align: center;"></p>
+            <p id="setup-pin-success"
+                style="color: #64ffda; font-size: 0.85rem; margin-bottom: 10px; display: none; text-align: center;"></p>
+            <div class="form-row" style="margin-top: 15px;">
+                <button id="cancel-pin-setup" class="btn warning hidden" style="flex: 1;">Cancel</button>
+                <button id="save-pin-btn" class="btn" style="flex: 1; margin-left: 10px;">Save PIN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIN Verify Modal -->
+    <div id="pin-verify-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Enter Security PIN</h2>
+            <div class="form-group" style="text-align: center;">
+                <div class="pin-inputs" id="verify-pin-group">
+                    <input type="password" maxlength="1" class="pin-box" data-index="0">
+                    <input type="password" maxlength="1" class="pin-box" data-index="1">
+                    <input type="password" maxlength="1" class="pin-box" data-index="2">
+                    <input type="password" maxlength="1" class="pin-box" data-index="3">
+                </div>
+            </div>
+            <p id="verify-pin-error" style="color: #f87171; font-size: 0.85rem; margin-bottom: 10px; display: none;">
+                Incorrect PIN</p>
+            <div class="form-row" style="margin-top: 15px;">
+                <button id="cancel-verify-btn" class="btn warning" style="flex: 1;">Cancel</button>
+                <button id="submit-verify-btn" class="btn" style="flex: 1; margin-left: 10px;">Verify</button>
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Email Verification Modal -->
+    <div id="email-verification-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Email Verification</h2>
+            <p style="font-size: 0.9rem; margin-bottom: 15px; color: #8892b0; text-align: center;">
+                A 6-digit verification code has been sent to <span id="verifying-email" style="color: #64ffda;"></span>.
+            </p>
+            <div class="form-group" style="text-align: center;">
+                <div class="pin-inputs" id="email-code-group">
+                    <input type="text" maxlength="1" class="pin-box" data-index="0">
+                    <input type="text" maxlength="1" class="pin-box" data-index="1">
+                    <input type="text" maxlength="1" class="pin-box" data-index="2">
+                    <input type="text" maxlength="1" class="pin-box" data-index="3">
+                    <input type="text" maxlength="1" class="pin-box" data-index="4">
+                    <input type="text" maxlength="1" class="pin-box" data-index="5">
+                </div>
+            </div>
+            <p id="email-code-error" style="color: #f87171; font-size: 0.85rem; margin-bottom: 10px; display: none; text-align: center;"></p>
+            
+            <div class="form-row" style="margin-top: 15px;">
+                <button id="cancel-email-verification-btn" class="btn warning" style="flex: 1;">Cancel</button>
+                <button id="submit-email-code-btn" class="btn" style="flex: 1; margin-left: 10px;">Verify</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Dialog Modal (Alert/Confirm) -->
+    <div id="custom-dialog-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="custom-dialog-title">Notification</h2>
+            <p id="custom-dialog-message" style="font-size: 0.9rem; margin-bottom: 20px; color: #8892b0; text-align: center;"></p>
+            <div class="form-row" style="margin-top: 15px;">
+                <button id="custom-dialog-cancel" class="btn warning hidden" style="flex: 1;">Cancel</button>
+                <button id="custom-dialog-ok" class="btn" style="flex: 1; margin-left: 10px;">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="loading-modal" class="modal hidden">
+        <div class="modal-content" style="text-align: center;">
+            <h2 id="loading-text">Loading...</h2>
+        </div>
+    </div>
+
+
+    <script src="libs/flatpickr.min.js"></script>
+    <script src="libs/mdtimepicker.min.js"></script>
+    <script src="window.js"></script>
+</body>
+
+</html>

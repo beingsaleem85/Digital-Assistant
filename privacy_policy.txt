@@ -1,0 +1,42 @@
+Privacy Policy for Digital Assistant Chrome Extension
+
+Effective Date: May 3, 2026
+
+1. Introduction
+This Privacy Policy applies to the "Digital Assistant" Chrome Extension. We are committed to protecting your privacy and ensuring that your data is handled transparently and securely in compliance with the Chrome Web Store Developer Policies.
+
+2. Data Collection and Storage (Data Minimization)
+The Digital Assistant extension is designed to operate completely locally on your device. We collect only the minimum amount of data necessary for the extension to function. 
+- Local Storage: Your to-do items, reminders, and application settings (such as snooze preferences) are stored strictly locally on your device using Chrome's local storage API. 
+- Personal Data: The only personal data we collect is a Recovery Email address provided by the user with explicit consent during the Security PIN setup. This email address is stored locally on your device and is never uploaded to our servers, sold, or used for any form of tracking or marketing.
+
+3. Data Usage
+The data stored locally is used solely for the following core functionalities:
+- Triggering alarms and notifications for your scheduled tasks.
+- Displaying your task history and upcoming reminders within the extension interface.
+- Managing your local settings and Security PIN.
+- Sending a One-Time Password (OTP) to your recovery email exclusively when you set up or request to reset your PIN.
+
+4. Third-Party Services and APIs
+To maintain data privacy while providing a secure PIN recovery option, the Digital Assistant extension uses the EmailJS API.
+- EmailJS: If you provide a recovery email, the extension will securely communicate with the EmailJS API solely for the purpose of delivering a 6-digit verification code to your inbox. No other data is transmitted.
+- No External Databases: We do not use third-party authentication services (like Google Auth), analytics trackers, or external database synchronization. Your reminders and tasks never leave your device.
+
+5. User Control and Data Management
+You have full control over your data:
+- You can export or import your data manually at any time via the "Settings" tab in the extension.
+- You can clear your task history directly from the user interface.
+- You can reset the extension to clear your PIN and recovery email entirely.
+- If you uninstall the extension, all locally stored data associated with it will be automatically deleted by the browser.
+
+6. Security Best Practices
+We adhere strictly to Chrome Web Store security and privacy guidelines:
+- We do not use any minified or obfuscated third-party libraries.
+- No remote code execution or `eval()` functions are used.
+- All core logic and operations are processed on your local device.
+
+7. Changes to this Privacy Policy
+We may update this Privacy Policy as needed to reflect changes in our extension or compliance requirements. Any changes will be reflected in the updated version provided here.
+
+8. Contact
+If you have any questions or concerns regarding this Privacy Policy or your data, please reach out to the developer via the support link provided in the Chrome Web Store.

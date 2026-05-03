@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Assistant - Reminder</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(145deg, #0b1120, #0a0f1c);
+            color: #c0c0c0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid #1e293b;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .popup-container {
+            width: 90%;
+            height: 90%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(145deg, #112240, #0b1528);
+            border: 1px solid #233554;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 10px 10px 20px #04070e, -5px -5px 15px #152240;
+            text-align: center;
+        }
+
+        h2 {
+            color: #64ffda;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px #000;
+        }
+
+        #task-content {
+            flex: 1;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: inset 2px 2px 5px #050811, inset -1px -1px 3px #152240;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            word-wrap: break-word;
+            overflow-y: auto;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        #snooze-btn {
+            background: linear-gradient(145deg, #f59e0b, #b45309);
+            color: white;
+            box-shadow: 4px 4px 8px #060912, -2px -2px 5px #141d2e;
+        }
+
+        #snooze-btn:active {
+            box-shadow: inset 4px 4px 8px #8a3f05, inset -2px -2px 5px #e0a11f;
+            transform: translateY(2px);
+        }
+
+        #dismiss-btn {
+            background: linear-gradient(145deg, #10b981, #0d9668);
+            color: white;
+            box-shadow: 4px 4px 8px #060912, -2px -2px 5px #141d2e;
+        }
+
+        #dismiss-btn:active {
+            box-shadow: inset 4px 4px 8px #096646, inset -2px -2px 5px #18f0a0;
+            transform: translateY(2px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="popup-container">
+        <h2>Digital Assistant Alarm</h2>
+        <div id="task-content">Loading...</div>
+        <div class="btn-container">
+            <button id="snooze-btn" class="btn">Snooze</button>
+            <button id="dismiss-btn" class="btn">Dismiss</button>
+        </div>
+    </div>
+
+    <!-- Audio element for playing the custom beep -->
+    <audio id="alarm-audio" loop>
+        <!-- Fallback beep using Web Audio API via JS instead since cross-origin local files might have restrictions, see custom_popup.js -->
+    </audio>
+
+    <script src="custom_popup.js"></script>
+</body>
+
+</html>
